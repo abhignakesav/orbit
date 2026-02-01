@@ -1,0 +1,142 @@
+{
+  "job_roles": {
+    "Software Engineer": {
+      "core_skills": [
+        "Python", "Java", "JavaScript", "C++", "Data Structures", "Algorithms",
+        "Object-Oriented Programming", "Git", "Version Control", "Problem Solving",
+        "SQL", "Databases", "REST API", "Debugging", "Testing"
+      ],
+      "preferred_skills": [
+        "React", "Node.js", "Docker", "Kubernetes", "AWS", "Cloud Computing",
+        "Microservices", "CI/CD", "Agile", "System Design"
+      ]
+    },
+    "Data Scientist": {
+      "core_skills": [
+        "Python", "R", "Machine Learning", "Statistics", "Data Analysis",
+        "Pandas", "NumPy", "Scikit-learn", "SQL", "Data Visualization",
+        "Mathematics", "Linear Algebra", "Probability"
+      ],
+      "preferred_skills": [
+        "TensorFlow", "PyTorch", "Deep Learning", "NLP", "Computer Vision",
+        "Big Data", "Spark", "Hadoop", "Azure ML", "AWS SageMaker"
+      ]
+    },
+    "Frontend Developer": {
+      "core_skills": [
+        "HTML", "CSS", "JavaScript", "React", "Responsive Design",
+        "DOM Manipulation", "ES6+", "Git", "Web Standards", "Cross-browser Compatibility"
+      ],
+      "preferred_skills": [
+        "TypeScript", "Vue.js", "Angular", "Redux", "Webpack", "SASS",
+        "Tailwind CSS", "Next.js", "GraphQL", "Jest", "Testing Library"
+      ]
+    },
+    "Backend Developer": {
+      "core_skills": [
+        "Python", "Node.js", "Java", "REST API", "Database Design", "SQL",
+        "Authentication", "Authorization", "Server Management", "API Development"
+      ],
+      "preferred_skills": [
+        "FastAPI", "Express.js", "Spring Boot", "MongoDB", "PostgreSQL",
+        "Redis", "Docker", "Microservices", "GraphQL", "Message Queues"
+      ]
+    },
+    "Full Stack Developer": {
+      "core_skills": [
+        "JavaScript", "React", "Node.js", "HTML", "CSS", "REST API",
+        "Database Design", "Git", "SQL", "NoSQL", "Frontend Development",
+        "Backend Development"
+      ],
+      "preferred_skills": [
+        "TypeScript", "MongoDB", "PostgreSQL", "Docker", "AWS", "CI/CD",
+        "Redux", "Express.js", "Next.js", "GraphQL"
+      ]
+    },
+    "DevOps Engineer": {
+      "core_skills": [
+        "Linux", "Docker", "Kubernetes", "CI/CD", "Git", "Scripting",
+        "Cloud Platforms", "Infrastructure as Code", "Monitoring", "Automation"
+      ],
+      "preferred_skills": [
+        "AWS", "Azure", "GCP", "Terraform", "Ansible", "Jenkins",
+        "Prometheus", "Grafana", "ELK Stack", "Python", "Bash"
+      ]
+    },
+    "Mobile Developer": {
+      "core_skills": [
+        "Mobile Development", "UI/UX", "API Integration", "Git",
+        "State Management", "Debugging", "Testing"
+      ],
+      "preferred_skills": [
+        "React Native", "Flutter", "iOS Development", "Android Development",
+        "Swift", "Kotlin", "Firebase", "App Store Deployment", "Google Play"
+      ]
+    },
+    "Machine Learning Engineer": {
+      "core_skills": [
+        "Python", "Machine Learning", "Deep Learning", "TensorFlow", "PyTorch",
+        "Model Training", "Data Preprocessing", "Mathematics", "Statistics"
+      ],
+      "preferred_skills": [
+        "MLOps", "Model Deployment", "Kubernetes", "Docker", "Cloud ML",
+        "Feature Engineering", "Hyperparameter Tuning", "A/B Testing"
+      ]
+    },
+    "Cloud Engineer": {
+      "core_skills": [
+        "AWS", "Azure", "GCP", "Cloud Architecture", "Networking",
+        "Security", "Infrastructure as Code", "Monitoring", "Cost Optimization"
+      ],
+      "preferred_skills": [
+        "Terraform", "CloudFormation", "Lambda", "EC2", "S3",
+        "Kubernetes", "Docker", "Serverless", "DevOps"
+      ]
+    },
+    "Data Engineer": {
+      "core_skills": [
+        "SQL", "Python", "ETL", "Data Warehousing", "Data Pipelines",
+        "Big Data", "Database Design", "Data Modeling"
+      ],
+      "preferred_skills": [
+        "Apache Spark", "Kafka", "Airflow", "Snowflake", "Redshift",
+        "dbt", "AWS", "Azure", "Data Lake", "Databricks"
+      ]
+    }
+  },
+  "skill_categories": {
+    "Programming Languages": [
+      "Python", "Java", "JavaScript", "C++", "C#", "Go", "Ruby", "PHP",
+      "Swift", "Kotlin", "TypeScript", "R", "Scala", "Rust"
+    ],
+    "Web Development": [
+      "HTML", "CSS", "React", "Vue.js", "Angular", "Node.js", "Express.js",
+      "Django", "Flask", "FastAPI", "Next.js", "Nuxt.js", "Svelte"
+    ],
+    "Mobile Development": [
+      "React Native", "Flutter", "iOS Development", "Android Development",
+      "Swift", "Kotlin", "Xamarin"
+    ],
+    "Databases": [
+      "SQL", "MySQL", "PostgreSQL", "MongoDB", "Redis", "Oracle",
+      "SQLite", "DynamoDB", "Cassandra", "Elasticsearch"
+    ],
+    "Cloud Platforms": [
+      "AWS", "Azure", "Google Cloud", "Heroku", "DigitalOcean", "Vercel"
+    ],
+    "DevOps & Tools": [
+      "Docker", "Kubernetes", "Jenkins", "Git", "CI/CD", "Terraform",
+      "Ansible", "Nginx", "Apache"
+    ],
+    "Data Science & ML": [
+      "Machine Learning", "Deep Learning", "TensorFlow", "PyTorch",
+      "Scikit-learn", "Pandas", "NumPy", "Data Analysis", "NLP",
+      "Computer Vision"
+    ],
+    "Other Skills": [
+      "Agile", "Scrum", "REST API", "GraphQL", "Microservices",
+      "System Design", "Data Structures", "Algorithms", "OOP",
+      "Testing", "Debugging"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+.resume-form {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.template-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.template-option {
+  cursor: pointer;
+}
+
+.template-option input[type='radio'] {
+  display: none;
+}
+
+.template-preview {
+  padding: 2rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: var(--light-color);
+}
+
+.template-option input[type='radio']:checked + .template-preview {
+  border-color: var(--secondary-color);
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.template-preview:hover {
+  border-color: var(--secondary-color);
+}
+
+.template-name {
+  font-weight: 600;
+  color: var(--primary-color);
+  text-transform: capitalize;
+}
+
+.input-with-button {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input-with-button .form-control {
+  flex: 1;
+}
+
+.badge-remove {
+  margin-left: 0.5rem;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.badge-remove:hover {
+  opacity: 1;
+}
+
+.form-section {
+  padding: 1.5rem;
+  background: var(--light-color);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.form-section .btn-danger {
+  margin-top: 1rem;
+}

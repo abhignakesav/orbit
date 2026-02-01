@@ -1,0 +1,77 @@
+.career-twin-input {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-description {
+  color: #6c757d;
+  margin-bottom: 1.5rem;
+}
+
+.quick-select-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.skill-button {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background: white;
+  color: var(--dark-color);
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-align: center;
+}
+
+.skill-button:hover:not(:disabled) {
+  border-color: var(--secondary-color);
+  background: var(--light-color);
+  transform: translateY(-2px);
+}
+
+.skill-button.selected {
+  border-color: var(--success-color);
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  color: var(--success-color);
+  font-weight: 600;
+}
+
+.skill-button:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.selected-items {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--light-color);
+  border-radius: 8px;
+}
+
+.selected-items strong {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--primary-color);
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .quick-select-skills {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+
+  .skill-button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}

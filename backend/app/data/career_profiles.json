@@ -1,0 +1,274 @@
+{
+  "profiles": [
+    {
+      "id": "cp_001",
+      "name": "Senior Full Stack Developer",
+      "description": "Experienced in building scalable web applications",
+      "skills": [
+        "JavaScript", "TypeScript", "React", "Node.js", "Python", "MongoDB",
+        "PostgreSQL", "Docker", "AWS", "REST API", "GraphQL", "Git",
+        "CI/CD", "Microservices", "System Design"
+      ],
+      "education": "B.Tech/B.E. in Computer Science",
+      "experience_years": 5,
+      "interests": ["Web Development", "Cloud Computing", "System Architecture"],
+      "roadmap": [
+        {
+          "phase": "Foundation",
+          "duration": "3-6 months",
+          "skills_to_learn": ["HTML", "CSS", "JavaScript Basics", "Git"],
+          "projects": ["Portfolio Website", "Todo App", "Calculator"]
+        },
+        {
+          "phase": "Frontend Mastery",
+          "duration": "6-9 months",
+          "skills_to_learn": ["React", "State Management", "API Integration"],
+          "projects": ["E-commerce Frontend", "Social Media Dashboard"]
+        },
+        {
+          "phase": "Backend Development",
+          "duration": "6-9 months",
+          "skills_to_learn": ["Node.js", "Express", "MongoDB", "REST API"],
+          "projects": ["Blog API", "Authentication System"]
+        },
+        {
+          "phase": "Advanced",
+          "duration": "12+ months",
+          "skills_to_learn": ["Docker", "AWS", "Microservices", "CI/CD"],
+          "projects": ["Scalable Full Stack App", "Cloud Deployment"]
+        }
+      ]
+    },
+    {
+      "id": "cp_002",
+      "name": "Data Scientist",
+      "description": "Expert in machine learning and data analysis",
+      "skills": [
+        "Python", "R", "Machine Learning", "Statistics", "Pandas", "NumPy",
+        "Scikit-learn", "TensorFlow", "PyTorch", "SQL", "Data Visualization",
+        "Deep Learning", "NLP", "Big Data"
+      ],
+      "education": "B.Tech/M.Tech in Computer Science or Data Science",
+      "experience_years": 4,
+      "interests": ["Machine Learning", "AI", "Data Analysis"],
+      "roadmap": [
+        {
+          "phase": "Programming Foundation",
+          "duration": "3 months",
+          "skills_to_learn": ["Python", "SQL", "Statistics Basics"],
+          "projects": ["Data Analysis Projects", "Basic ML Models"]
+        },
+        {
+          "phase": "Machine Learning",
+          "duration": "6 months",
+          "skills_to_learn": ["Scikit-learn", "Feature Engineering", "Model Evaluation"],
+          "projects": ["Prediction Models", "Classification Projects"]
+        },
+        {
+          "phase": "Deep Learning",
+          "duration": "6 months",
+          "skills_to_learn": ["TensorFlow", "PyTorch", "Neural Networks"],
+          "projects": ["Image Classification", "NLP Projects"]
+        },
+        {
+          "phase": "Specialization",
+          "duration": "9+ months",
+          "skills_to_learn": ["MLOps", "Big Data", "Production ML"],
+          "projects": ["End-to-end ML Pipeline", "Research Projects"]
+        }
+      ]
+    },
+    {
+      "id": "cp_003",
+      "name": "Frontend Developer",
+      "description": "Specializes in creating beautiful user interfaces",
+      "skills": [
+        "HTML", "CSS", "JavaScript", "React", "Vue.js", "TypeScript",
+        "Responsive Design", "SASS", "Tailwind CSS", "Webpack", "Git"
+      ],
+      "education": "B.Tech/B.E. in Computer Science",
+      "experience_years": 3,
+      "interests": ["UI/UX", "Web Design", "Frontend Technologies"],
+      "roadmap": [
+        {
+          "phase": "Basics",
+          "duration": "2-3 months",
+          "skills_to_learn": ["HTML", "CSS", "JavaScript"],
+          "projects": ["Landing Pages", "Responsive Websites"]
+        },
+        {
+          "phase": "Modern Frontend",
+          "duration": "4-6 months",
+          "skills_to_learn": ["React", "State Management", "Component Design"],
+          "projects": ["React Applications", "Component Libraries"]
+        },
+        {
+          "phase": "Advanced",
+          "duration": "6+ months",
+          "skills_to_learn": ["TypeScript", "Testing", "Performance Optimization"],
+          "projects": ["Complex Web Apps", "Production-ready Projects"]
+        }
+      ]
+    },
+    {
+      "id": "cp_004",
+      "name": "DevOps Engineer",
+      "description": "Expert in infrastructure and deployment automation",
+      "skills": [
+        "Linux", "Docker", "Kubernetes", "AWS", "Azure", "CI/CD", "Jenkins",
+        "Terraform", "Ansible", "Python", "Bash", "Monitoring", "Networking"
+      ],
+      "education": "B.Tech in Computer Science or related field",
+      "experience_years": 4,
+      "interests": ["Cloud Computing", "Automation", "Infrastructure"],
+      "roadmap": [
+        {
+          "phase": "Foundation",
+          "duration": "3 months",
+          "skills_to_learn": ["Linux", "Networking", "Scripting"],
+          "projects": ["Server Setup", "Bash Scripts"]
+        },
+        {
+          "phase": "Containerization",
+          "duration": "4 months",
+          "skills_to_learn": ["Docker", "Container Orchestration"],
+          "projects": ["Dockerized Applications", "Multi-container Apps"]
+        },
+        {
+          "phase": "Cloud & Orchestration",
+          "duration": "6 months",
+          "skills_to_learn": ["Kubernetes", "AWS", "IaC"],
+          "projects": ["K8s Deployments", "Cloud Infrastructure"]
+        }
+      ]
+    },
+    {
+      "id": "cp_005",
+      "name": "Mobile App Developer",
+      "description": "Builds cross-platform mobile applications",
+      "skills": [
+        "React Native", "Flutter", "JavaScript", "Dart", "Mobile UI/UX",
+        "API Integration", "State Management", "Firebase", "iOS", "Android"
+      ],
+      "education": "B.Tech in Computer Science",
+      "experience_years": 3,
+      "interests": ["Mobile Development", "App Design", "Cross-platform"],
+      "roadmap": [
+        {
+          "phase": "Mobile Basics",
+          "duration": "3 months",
+          "skills_to_learn": ["JavaScript/Dart", "Mobile UI Concepts"],
+          "projects": ["Simple Mobile Apps"]
+        },
+        {
+          "phase": "Framework Mastery",
+          "duration": "6 months",
+          "skills_to_learn": ["React Native/Flutter", "Navigation", "State Management"],
+          "projects": ["Feature-rich Apps", "API Integration"]
+        },
+        {
+          "phase": "Production Ready",
+          "duration": "6+ months",
+          "skills_to_learn": ["App Deployment", "Performance", "Testing"],
+          "projects": ["Published Apps", "Complex Applications"]
+        }
+      ]
+    },
+    {
+      "id": "cp_006",
+      "name": "Backend Developer",
+      "description": "Specializes in server-side development and APIs",
+      "skills": [
+        "Python", "Node.js", "Java", "FastAPI", "Express.js", "Spring Boot",
+        "SQL", "MongoDB", "REST API", "GraphQL", "Authentication", "Docker"
+      ],
+      "education": "B.Tech in Computer Science",
+      "experience_years": 4,
+      "interests": ["API Development", "Database Design", "Server Architecture"],
+      "roadmap": [
+        {
+          "phase": "Programming Foundation",
+          "duration": "3 months",
+          "skills_to_learn": ["Python/Node.js", "SQL", "HTTP Basics"],
+          "projects": ["Simple APIs", "CRUD Applications"]
+        },
+        {
+          "phase": "API Development",
+          "duration": "6 months",
+          "skills_to_learn": ["REST API", "Database Design", "Authentication"],
+          "projects": ["RESTful Services", "Auth Systems"]
+        },
+        {
+          "phase": "Advanced Backend",
+          "duration": "6+ months",
+          "skills_to_learn": ["Microservices", "Caching", "Message Queues"],
+          "projects": ["Scalable APIs", "Distributed Systems"]
+        }
+      ]
+    },
+    {
+      "id": "cp_007",
+      "name": "Cloud Engineer",
+      "description": "Designs and manages cloud infrastructure",
+      "skills": [
+        "AWS", "Azure", "GCP", "Terraform", "CloudFormation", "Kubernetes",
+        "Docker", "Networking", "Security", "Serverless", "Lambda"
+      ],
+      "education": "B.Tech in Computer Science or Cloud Computing",
+      "experience_years": 4,
+      "interests": ["Cloud Computing", "Infrastructure", "Scalability"],
+      "roadmap": [
+        {
+          "phase": "Cloud Basics",
+          "duration": "3 months",
+          "skills_to_learn": ["AWS Fundamentals", "Networking", "Security"],
+          "projects": ["Simple Cloud Deployments"]
+        },
+        {
+          "phase": "Infrastructure as Code",
+          "duration": "4 months",
+          "skills_to_learn": ["Terraform", "CloudFormation", "Automation"],
+          "projects": ["Automated Infrastructure"]
+        },
+        {
+          "phase": "Advanced Cloud",
+          "duration": "6+ months",
+          "skills_to_learn": ["Multi-cloud", "Cost Optimization", "Architecture"],
+          "projects": ["Production Infrastructure", "High Availability Systems"]
+        }
+      ]
+    },
+    {
+      "id": "cp_008",
+      "name": "Machine Learning Engineer",
+      "description": "Deploys and maintains ML models in production",
+      "skills": [
+        "Python", "TensorFlow", "PyTorch", "Machine Learning", "MLOps",
+        "Docker", "Kubernetes", "Cloud ML", "Model Deployment", "Feature Engineering"
+      ],
+      "education": "B.Tech/M.Tech in CS or AI/ML",
+      "experience_years": 4,
+      "interests": ["Machine Learning", "AI", "Production ML"],
+      "roadmap": [
+        {
+          "phase": "ML Fundamentals",
+          "duration": "4 months",
+          "skills_to_learn": ["Python", "ML Basics", "Scikit-learn"],
+          "projects": ["Basic ML Models"]
+        },
+        {
+          "phase": "Deep Learning",
+          "duration": "6 months",
+          "skills_to_learn": ["TensorFlow/PyTorch", "Neural Networks"],
+          "projects": ["DL Projects", "Model Training"]
+        },
+        {
+          "phase": "MLOps",
+          "duration": "6+ months",
+          "skills_to_learn": ["Model Deployment", "Docker", "Cloud ML"],
+          "projects": ["Production ML Systems", "Automated Pipelines"]
+        }
+      ]
+    }
+  ]
+}
