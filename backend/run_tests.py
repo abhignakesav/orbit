@@ -23,16 +23,16 @@ for var in required_vars:
     value = os.getenv(var)
     if value:
         masked_value = value[:15] + "..." if len(value) > 15 else value
-        print(f"  ✓ {var}: {masked_value}")
+        print(f"  [OK] {var}: {masked_value}")
     else:
-        print(f"  ✗ {var}: NOT SET")
+        print(f"  [X] {var}: NOT SET")
         all_set = False
 
 if not all_set:
-    print("\n❌ Some environment variables are missing!")
+    print("\n[ERROR] Some environment variables are missing!")
     sys.exit(1)
 
-print("  ✅ All environment variables configured\n")
+print("  [SUCCESS] All environment variables configured\n")
 
 # Test 2: MongoDB Connection
 print("[2/3] Testing MongoDB Atlas connection...")
@@ -46,9 +46,9 @@ try:
         return True
 
     result = asyncio.run(quick_mongo_test())
-    print("  ✅ MongoDB Atlas connected successfully\n")
+    print("  [SUCCESS] MongoDB Atlas connected successfully\n")
 except Exception as e:
-    print(f"  ❌ MongoDB connection failed: {str(e)}\n")
+    print(f"  [ERROR] MongoDB connection failed: {str(e)}\n")
     sys.exit(1)
 
 # Test 3: Gemini API
@@ -57,18 +57,18 @@ try:
     import google.generativeai as genai
 
     genai.configure(api_key=os.getenv('GEMINI_API_KEY'))
-    model = genai.GenerativeModel('gemini-2.0-flash-exp')
+    model = genai.GenerativeModel('gemini-1.5-flash')
 
     response = model.generate_content("Say 'API works!' in 2 words.")
-    print(f"  ✓ Response: {response.text.strip()}")
-    print("  ✅ Gemini API working correctly\n")
+    print(f"  [OK] Response: {response.text.strip()}")
+    print("  [SUCCESS] Gemini API working correctly\n")
 except Exception as e:
-    print(f"  ❌ Gemini API failed: {str(e)}\n")
+    print(f"  [ERROR] Gemini API failed: {str(e)}\n")
     sys.exit(1)
 
 # All tests passed
 print("="*60)
-print("✅ ALL TESTS PASSED - ORBIT Platform is ready!")
+print("[SUCCESS] ALL TESTS PASSED - ORBIT Platform is ready!")
 print("="*60)
 print()
 print("Next steps:")

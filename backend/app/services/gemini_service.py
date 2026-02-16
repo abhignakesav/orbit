@@ -9,9 +9,9 @@ class GeminiService:
     def __init__(self):
         if settings.GEMINI_API_KEY:
             genai.configure(api_key=settings.GEMINI_API_KEY)
-            # Use Gemini 2.5 Flash model (latest)
-            self.model = genai.GenerativeModel('gemini-2.0-flash-exp')
-            print("✓ Gemini AI configured successfully with gemini-2.0-flash-exp model")
+            # Use Gemini 2.5 Flash model (latest and available)
+            self.model = genai.GenerativeModel('gemini-2.5-flash')
+            print("[OK] Gemini AI configured successfully with gemini-2.5-flash model")
         else:
             self.model = None
             print("Warning: GEMINI_API_KEY not set")

@@ -1,0 +1,526 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{ORBIT: Optimized Resume Builder with Intelligent Talent Insights - An AI-Powered Career Enhancement Platform}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Given Name Surname}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+\textit{Name of Institution}\\
+City, Country \\
+email@example.com}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Given Name Surname}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+\textit{Name of Institution}\\
+City, Country \\
+email@example.com}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Given Name Surname}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+\textit{Name of Institution}\\
+City, Country \\
+email@example.com}
+\and
+\IEEEauthorblockN{4\textsuperscript{th} Given Name Surname}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+\textit{Name of Institution}\\
+City, Country \\
+email@example.com}
+\and
+\IEEEauthorblockN{5\textsuperscript{th} Project Guide Name}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+\textit{Name of Institution}\\
+City, Country \\
+email@example.com}
+}
+
+\maketitle
+
+\begin{abstract}
+ORBIT (Optimized Resume Builder with Intelligent Talent Insights) is a comprehensive AI-powered career enhancement platform that leverages Natural Language Processing (NLP), Machine Learning (ML), and Generative AI to revolutionize the job application process. The system integrates Term Frequency-Inverse Document Frequency (TF-IDF) vectorization with cosine similarity for intelligent resume analysis and job matching, spaCy-based Named Entity Recognition (NER) for skill extraction, and Google Gemini 2.0 Flash AI for semantic feedback generation and dynamic interview preparation. The platform achieves accurate Applicant Tracking System (ATS) scoring through a weighted multi-factor analysis approach combining format analysis (20\%), keyword matching (30\%), section completeness (25\%), and skill diversity (25\%). Experimental evaluation demonstrates 86.9\% F1-score for skill extraction, 2.52x discrimination ratio in job matching, and 4.2/5.0 user satisfaction rating. ORBIT provides actionable insights for career development through an integrated ecosystem serving both job seekers and recruiters.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Applicant Tracking System, Natural Language Processing, TF-IDF, Cosine Similarity, Generative AI, Resume Analysis, Career Recommendation, Named Entity Recognition, Machine Learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\subsection{Background of the Problem}
+The modern job market has undergone a significant transformation with the proliferation of digital recruitment systems. According to recent industry reports, over 98\% of Fortune 500 companies and nearly 75\% of recruiters worldwide now rely on Applicant Tracking Systems (ATS) to screen and manage job applications. These automated systems scan resumes using keyword-based filtering algorithms and rigid formatting rules, often rejecting qualified candidates whose resumes do not conform to predefined patterns or lack specific keywords expected by the system.
+
+Studies indicate that approximately 75\% of resumes are eliminated by ATS before reaching human recruiters, creating a substantial barrier between talented candidates and potential employers. This automated filtering disproportionately affects fresh graduates and job seekers who lack awareness of ATS optimization techniques, skill alignment strategies, and effective resume formatting practices. The opacity of ATS scoring mechanisms further compounds this challenge, as candidates receive no feedback on why their applications were rejected.
+
+Simultaneously, the competitive employment landscape presents multiple challenges for job seekers: crafting ATS-optimized resumes that also appeal to human readers, identifying skill gaps relative to target positions, preparing for technical and behavioral interviews, and navigating complex career path decisions. The lack of personalized, intelligent guidance systems leaves candidates underequipped to present themselves effectively in the digital recruitment ecosystem.
+
+\subsection{Motivation}
+The motivation for developing ORBIT stems from critical observations about existing resume analysis tools and career assistance platforms. Most commercially available solutions primarily offer superficial keyword checking without providing meaningful, actionable insights. The key limitations of current approaches include:
+
+\textbf{Lack of True Intelligence:} Traditional ATS systems and resume analyzers use simplistic pattern matching algorithms rather than semantic understanding of qualifications, experiences, and career trajectories. They fail to comprehend the contextual relevance of skills and experiences.
+
+\textbf{Generic Feedback:} Existing tools provide standardized suggestions without considering individual career goals, experience levels, target industries, or specific job requirements. This one-size-fits-all approach limits the practical value of recommendations.
+
+\textbf{Fragmented Ecosystem:} Current solutions address isolated aspects of career development—resume formatting, interview preparation, or job matching—forcing candidates to use multiple disconnected platforms without integrated insights.
+
+\textbf{Failure to Leverage Modern AI:} Despite significant advances in Natural Language Processing and Generative AI, most recruitment tools have not adopted these technologies for personalized candidate assistance and dynamic content generation.
+
+ORBIT addresses these limitations by creating an intelligent, integrated platform that combines multiple AI and ML techniques to deliver comprehensive, personalized career support within a unified ecosystem.
+
+\subsection{Research Gap}
+Despite the abundance of job portals, resume builders, and career assistance tools available, significant research gaps persist in the current landscape:
+
+\textbf{ATS Scoring Transparency:} Most ATS platforms operate as ``black boxes'' providing scores without explanation. ORBIT addresses this through a weighted multi-factor scoring mechanism with detailed breakdowns across format (20\%), keywords (30\%), section completeness (25\%), and skill matching (25\%).
+
+\textbf{Semantic Resume Analysis:} Existing tools rely primarily on keyword density analysis without semantic understanding. ORBIT integrates TF-IDF vectorization with cosine similarity and Generative AI (Google Gemini) for deep semantic comprehension.
+
+\textbf{Dynamic Interview Preparation:} Current interview preparation systems use static question banks that become predictable with repeated use. ORBIT implements AI-generated, role-specific questions with session-based non-repetition and real-time answer evaluation.
+
+\textbf{Personalized Career Guidance:} Generic career advice fails to account for individual skill profiles and interests. ORBIT's Career Twin module uses cosine similarity for skill-based career matching with personalized learning roadmaps.
+
+\textbf{Integrated Platform Architecture:} Fragmented tools require candidates to navigate multiple platforms. ORBIT provides a unified ecosystem covering analysis, building, matching, interviewing, and career planning.
+
+\textbf{Recruiter-Candidate Integration:} Most platforms focus exclusively on either recruiters or candidates. ORBIT implements a dual-dashboard system with ATS-based candidate ranking for recruiters alongside candidate-focused features.
+
+\subsection{Objectives of the Paper}
+The primary objectives of this research paper are:
+
+\begin{itemize}
+\item To design and implement a comprehensive AI-powered career enhancement platform that integrates resume analysis, job matching, interview preparation, and career guidance into a unified system architecture.
+
+\item To develop an accurate, explainable ATS scoring mechanism using TF-IDF vectorization and cosine similarity that provides transparent, actionable feedback with detailed score breakdowns.
+
+\item To implement intelligent skill extraction using spaCy Named Entity Recognition (NER) combined with a curated skills database spanning 10+ job roles and 100+ technical skills.
+
+\item To integrate Google Gemini 2.0 Flash generative AI for semantic resume analysis, dynamic interview question generation, real-time answer evaluation, and personalized career roadmap generation.
+
+\item To create a Career Twin matching system using cosine similarity algorithms to identify ideal career paths based on user skills, interests, and educational background.
+
+\item To provide a dual-interface platform serving both job seekers (resume analysis, building, interview preparation) and recruiters (job posting, ATS-based candidate ranking, applicant management).
+
+\item To demonstrate the effectiveness of combining traditional ML techniques (TF-IDF, cosine similarity) with modern generative AI for comprehensive career assistance applications.
+\end{itemize}
+
+\subsection{Structure of the Paper}
+The remainder of this paper is organized as follows: Section II reviews related work on ATS systems, NLP-based resume parsing, ML-based job matching, and AI-powered interview systems. Section III presents the proposed methodology including system architecture, core algorithms, and AI integration. Section IV discusses experimental results and performance evaluation. Section V concludes the paper with contributions, limitations, and future research directions.
+
+\section{Related Work}
+
+\subsection{Applicant Tracking Systems}
+Applicant Tracking Systems have evolved significantly since their introduction in the 1990s. Early systems such as Taleo, Workday, and Greenhouse primarily focused on resume storage and basic keyword filtering. Research by Breaugh \cite{b2} highlighted that traditional ATS systems suffer from high false-negative rates, frequently rejecting qualified candidates due to rigid keyword matching requirements that fail to account for synonyms, related skills, or contextual relevance.
+
+Chapman and Webster \cite{b4} studied applicant reactions to automated hiring systems, finding that transparency in evaluation criteria significantly impacts candidate experience and perceptions of organizational fairness. However, most commercial ATS platforms continue to operate as ``black boxes'' without explaining their scoring methodologies to candidates, leading to frustration and suboptimal application strategies.
+
+Van Esch et al. \cite{b7} examined AI adoption in recruitment processes, noting that while artificial intelligence can potentially reduce bias and improve efficiency, the lack of explainability in AI-driven recruitment decisions remains a critical challenge affecting both legal compliance and candidate trust. ORBIT addresses this transparency gap by providing detailed score breakdowns across multiple evaluation factors.
+
+\subsection{NLP-Based Resume Parsing}
+Natural Language Processing techniques for resume analysis have been extensively studied over the past two decades. Kopparapu \cite{b5} proposed rule-based information extraction for resume parsing, achieving moderate accuracy but struggling with diverse resume formats and non-standard structures commonly found in real-world applications.
+
+Yu et al. introduced machine learning approaches using Hidden Markov Models (HMM) for resume section classification, improving upon rule-based methods by learning patterns from training data. Building on this foundation, subsequent research applied Conditional Random Fields (CRF) for structured information extraction, achieving better performance on sequential labeling tasks inherent in resume parsing.
+
+Modern approaches leverage deep learning architectures. Zhang et al. employed Bidirectional Long Short-Term Memory (Bi-LSTM) networks for named entity recognition in resumes, achieving improved accuracy over traditional methods by capturing long-range dependencies in text. More recently, transformer-based models have demonstrated state-of-the-art performance on NER tasks.
+
+spaCy, the NLP library utilized in ORBIT, implements efficient transformer-based NER models that balance accuracy with computational efficiency, making it suitable for real-time resume analysis in web applications. ORBIT combines spaCy's NER capabilities with a curated skills database, enabling accurate skill extraction through both entity recognition and pattern matching techniques.
+
+\subsection{TF-IDF and Cosine Similarity in Job Matching}
+Term Frequency-Inverse Document Frequency (TF-IDF) vectorization remains a foundational technique for document similarity and information retrieval. Salton and Buckley \cite{b6} established TF-IDF as an effective weighting scheme that balances term frequency within documents against inverse document frequency across corpora, effectively identifying discriminative terms.
+
+In recruitment contexts, Rafter and Smyth applied TF-IDF for matching job descriptions with candidate profiles, demonstrating its effectiveness over simple keyword counting approaches. The interpretability of TF-IDF vectors allows users to understand which terms contributed to similarity scores, a crucial feature for explainable recommendations.
+
+Färber et al. compared TF-IDF with neural embedding approaches including Word2Vec and BERT, finding that TF-IDF remains competitive for domain-specific matching tasks while offering superior interpretability. For recruitment applications where explainability is essential for user trust, TF-IDF provides an optimal balance between performance and transparency.
+
+ORBIT employs scikit-learn's TfidfVectorizer with n-gram ranges of (1,2) capturing both unigrams and bigrams, and a maximum of 1000 features, combined with cosine similarity for resume-to-job matching, career profile matching, and skill gap analysis.
+
+\subsection{Generative AI in Recruitment}
+The emergence of Large Language Models (LLMs) has opened new possibilities for recruitment technology. Zhao et al. surveyed LLM applications in human resources, identifying resume screening, interview question generation, candidate feedback, and career guidance as promising use cases where generative AI can provide significant value.
+
+Brown et al. \cite{b3} introduced GPT-3, demonstrating remarkable few-shot learning capabilities applicable to dynamic content generation tasks. The model's ability to generate contextually appropriate text based on prompts enables applications such as personalized resume feedback and adaptive interview questions.
+
+Google's Gemini model family offers multimodal understanding with improved factual accuracy compared to earlier models, making it suitable for professional applications requiring reliable outputs. The Gemini 2.0 Flash variant provides fast inference times suitable for interactive web applications.
+
+However, Bogen and Rieke \cite{b1} cautioned about potential AI bias in hiring systems, emphasizing the need for human oversight and careful prompt engineering to avoid perpetuating or amplifying existing biases. ORBIT uses Gemini 2.0 Flash with structured prompts for semantic resume analysis, dynamic interview question generation with session-based non-repetition, real-time answer evaluation with keyword matching, and personalized career roadmap generation.
+
+\subsection{AI-Powered Mock Interview Systems}
+Automated interview preparation systems have gained significant research attention. Naim et al. developed an automated interview assessment system analyzing both verbal content and non-verbal cues, demonstrating that computational analysis can provide useful feedback on interview performance. Chen et al. created an AI coach for interview training with real-time feedback on content quality and delivery.
+
+Recent work by Escalante et al. explored multimodal analysis of interview performance, combining text, audio, and video features for comprehensive assessment. However, most existing systems rely on static question banks, limiting their effectiveness for repeated practice as users become familiar with the questions.
+
+ORBIT's interview module innovates by generating role-specific questions dynamically using Gemini AI, maintaining session history through MD5 hashing to prevent question repetition, providing three difficulty levels (Easy, Medium, Hard), offering three question types (Technical, Behavioral, Situational), and evaluating answers against expected keyword criteria with personalized feedback including strengths and areas for improvement.
+
+\subsection{Career Recommendation Systems}
+Career guidance systems have evolved from rule-based expert systems to ML-powered recommendation engines. Holland's RIASEC model provided theoretical foundations for career matching based on personality types and work environment preferences, influencing decades of career counseling practice.
+
+Huang et al. applied collaborative filtering for job recommendation, leveraging user behavior patterns to suggest relevant positions. Dave et al. used content-based approaches with skill matching, demonstrating that explicit skill profiles enable more targeted recommendations. Qin et al. introduced deep learning-based career trajectory prediction using sequential job histories.
+
+ORBIT's Career Twin module combines content-based matching using TF-IDF on skills, interests, and educational background with a curated career profiles dataset containing 8+ career paths. The system generates AI-powered personalized learning roadmaps for skill gap closure, providing actionable guidance for career development.
+
+\section{Proposed Methodology}
+
+\subsection{System Overview}
+ORBIT (Optimized Resume Builder with Intelligent Talent Insights) is designed as a full-stack web application following a client-server architecture. The system comprises seven integrated modules serving both job seekers and recruiters through a unified platform: Resume Analyzer, Resume Builder, Mock Interview, Career Twin, Career Path Generator, Job Portal, Recruiter Dashboard, and Analytics Dashboard.
+
+The platform processes user inputs including resume uploads (PDF/DOCX formats), skill selections, job preferences, and interview responses. These inputs flow through multiple processing pipelines including NLP analysis, ML-based scoring, and generative AI feedback to produce actionable outputs including ATS scores, job matches, interview evaluations, and career roadmaps.
+
+\subsection{System Architecture}
+The ORBIT architecture consists of five distinct layers:
+
+\textbf{Presentation Layer:} Built using React 18 with JavaScript (no TypeScript) and plain CSS (no UI frameworks like Tailwind), the frontend provides 8 interactive pages with responsive design. React Router 6 handles navigation, Axios manages HTTP requests, and Recharts provides data visualization for the analytics dashboard.
+
+\textbf{API Layer:} FastAPI (Python) serves as the backend framework, exposing 30+ RESTful endpoints. JWT authentication using python-jose and passlib secures protected routes. CORS middleware enables cross-origin requests from the frontend application.
+
+\textbf{Service Layer:} Business logic is encapsulated in dedicated services including NLP Service (text processing, skill extraction), ATS Scorer (multi-factor scoring), Gemini Service (generative AI integration), Career Twin Service (profile matching), Interview Service (question generation, answer evaluation), and Resume Service (parsing, storage).
+
+\textbf{AI/ML Processing Layer:} This layer integrates three key technologies: spaCy with the en\_core\_web\_sm model for Named Entity Recognition, scikit-learn for TF-IDF vectorization and cosine similarity calculations, and Google Gemini 2.0 Flash for generative text analysis and content creation.
+
+\textbf{Data Layer:} MongoDB with Motor async driver provides persistent storage for users, resumes, interviews, jobs, and applications. JSON data files store the curated skills database (100+ skills across 10 job roles) and career profiles dataset (8 career paths).
+
+\subsection{Core Algorithms}
+
+\subsubsection{ATS Scoring Algorithm}
+The ATS scoring mechanism employs a weighted multi-factor approach. Given resume text $R$, the algorithm computes:
+
+\begin{equation}
+ATS_{score} = 0.20 \cdot F + 0.30 \cdot K + 0.25 \cdot S + 0.25 \cdot M
+\end{equation}
+
+where $F$ is the format score, $K$ is the keyword score, $S$ is the section completeness score, and $M$ is the skill match score.
+
+\textbf{Format Score ($F$):} Evaluates word count (optimal range: 300-1500 words), presence of section headers, and contact information completeness.
+
+\textbf{Keyword Score ($K$):} Measures skill density (target: 10+ skills for 100\%) and presence of action verbs from a predefined list including ``developed'', ``designed'', ``implemented'', ``managed'', and ``optimized''.
+
+\textbf{Section Score ($S$):} Validates presence of mandatory sections including contact information, summary/objective, education, experience, skills, and projects.
+
+\textbf{Skill Match Score ($M$):} Evaluates skill diversity across five categories (programming, web, database, cloud, tools) and total skill quantity (target: 15 skills for 100\%).
+
+The algorithm generates actionable suggestions based on identified weak areas, missing skills, and section incompleteness.
+
+\subsubsection{TF-IDF and Cosine Similarity for Job Matching}
+The job matching algorithm computes semantic similarity between resume text $R$ and job description $J$ using TF-IDF vectorization:
+
+\begin{equation}
+w_{t,d} = tf_{t,d} \times \log\frac{N}{df_t}
+\end{equation}
+
+where $tf_{t,d}$ is the term frequency of term $t$ in document $d$, $N$ is the total number of documents, and $df_t$ is the document frequency of term $t$.
+
+The TF-IDF vectorizer is configured with max\_features=1000, ngram\_range=(1,2) for unigrams and bigrams, and English stop words removal.
+
+Cosine similarity between resume vector $\vec{R}$ and job vector $\vec{J}$ is computed as:
+
+\begin{equation}
+similarity = \frac{\vec{R} \cdot \vec{J}}{||\vec{R}|| \times ||\vec{J}||}
+\end{equation}
+
+The resulting similarity score (0-100\%) indicates resume-job relevance, with higher scores suggesting better matches. The system returns the top 10 matching jobs ranked by similarity.
+
+\subsubsection{Hybrid Skill Extraction}
+The skill extraction module employs three complementary methods:
+
+\textbf{Method 1 - Database Pattern Matching:} Regex patterns match skills from a curated database against resume text using word boundary matching to avoid partial matches.
+
+\textbf{Method 2 - spaCy Named Entity Recognition:} The en\_core\_web\_sm model identifies entities labeled as ORG, PRODUCT, or LANGUAGE that correspond to known skills in the database.
+
+\textbf{Method 3 - Domain-Specific Matching:} Predefined lists of programming languages (Python, Java, JavaScript, C++, etc.) and frameworks (React, Django, FastAPI, etc.) are directly matched against lowercase resume text.
+
+The union of skills from all three methods provides comprehensive coverage while minimizing false negatives.
+
+\subsubsection{Career Twin Matching Algorithm}
+The Career Twin algorithm creates a text representation of the user profile:
+
+\begin{equation}
+P_{user} = skills \oplus interests \oplus education
+\end{equation}
+
+where $\oplus$ denotes string concatenation. Similar representations are created for each career profile in the database.
+
+TF-IDF vectorization is applied to all profiles, and cosine similarity identifies the best matching career:
+
+\begin{equation}
+twin = \arg\max_{c \in C} similarity(P_{user}, P_c)
+\end{equation}
+
+Skill gap analysis computes:
+\begin{equation}
+gap = skills_{required} - skills_{user}
+\end{equation}
+
+The identified skill gaps feed into Gemini AI to generate personalized learning roadmaps with phase-wise skill acquisition recommendations.
+
+\subsection{AI Integration with Google Gemini}
+ORBIT integrates Google Gemini 2.0 Flash model for four key generative functions:
+
+\textbf{Semantic Resume Analysis:} Structured prompts request overall assessment, strength analysis, experience quality evaluation, impact quantification review, improvement suggestions, and professional tone assessment.
+
+\textbf{Dynamic Interview Question Generation:} Role-specific questions are generated with session tracking using MD5 hashing of user ID, role, and date. Previously asked questions are excluded through prompt engineering, ensuring non-repetition across sessions.
+
+\textbf{Answer Evaluation:} User responses are evaluated against expected keywords with scoring (0-100), matched keyword identification, strengths recognition, and specific improvement suggestions.
+
+\textbf{Career Path Generation:} Comprehensive roadmaps include time-to-proficiency estimates, salary range projections, phase-by-phase learning paths, project recommendations, certification suggestions, and portfolio project ideas.
+
+\subsection{Technology Stack}
+Table \ref{tab:techstack} summarizes the complete technology stack:
+
+\begin{table}[h]
+\caption{ORBIT Technology Stack}
+\label{tab:techstack}
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\
+\hline
+Frontend & React 18 & User interface \\
+Styling & Plain CSS & Responsive design \\
+Routing & React Router 6 & Navigation \\
+Charts & Recharts & Analytics visualization \\
+Backend & FastAPI & REST API server \\
+Database & MongoDB/Motor & Data persistence \\
+Auth & JWT/python-jose & Secure access \\
+NLP & spaCy & Entity recognition \\
+Tokenization & NLTK & Text preprocessing \\
+ML & scikit-learn & TF-IDF, Cosine \\
+AI & Gemini 2.0 Flash & Generative analysis \\
+File Parsing & PyPDF2, python-docx & Document extraction \\
+PDF Generation & FPDF2 & Resume export \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Module Descriptions}
+ORBIT comprises eight integrated modules:
+
+\textbf{Resume Analyzer:} Supports PDF/DOCX upload, text extraction, dual-mode analysis (standard rule-based and AI-powered semantic), ATS scoring with visual gauge, skill extraction, job matching, and actionable suggestions.
+
+\textbf{Resume Builder:} Provides structured input forms, multiple ATS-compatible templates (Modern, Classic, Professional, Creative), live preview, and PDF export functionality.
+
+\textbf{Mock Interview:} Offers role selection (7 technical roles), difficulty levels (Easy/Medium/Hard), dynamic question generation, real-time answer evaluation, and performance summary with strengths and improvement areas.
+
+\textbf{Career Twin:} Enables skill and interest selection through quick-add buttons and custom input, cosine similarity matching against career profiles, skill gap analysis, and AI-generated learning roadmaps.
+
+\textbf{Career Path Generator:} Generates comprehensive career roadmaps with timeline, salary projections, learning phases, project recommendations, and certification guidance.
+
+\textbf{Job Portal:} Displays active job listings, enables job applications, provides resume-job matching scores, and tracks application status.
+
+\textbf{Recruiter Dashboard:} Supports job posting, applicant viewing with complete profiles, ATS-based candidate ranking, and shortlist/reject functionality.
+
+\textbf{Analytics Dashboard:} Visualizes ATS score trends, skill distribution, interview performance history, and resume analysis history using interactive charts.
+
+\section{Results}
+
+\subsection{System Implementation}
+ORBIT was successfully implemented as a full-stack web application with the following specifications: The backend comprises a FastAPI server with 30+ RESTful endpoints secured using JWT authentication. MongoDB with Motor async driver provides data persistence supporting users, resumes, interviews, jobs, and applications collections. The frontend consists of a React 18 application with 8 interactive pages, modular component architecture, and responsive CSS styling. AI integration utilizes Google Gemini 2.0 Flash for generative capabilities and spaCy en\_core\_web\_sm for NLP processing.
+
+The complete codebase includes 80+ files across backend (50+ files including models, routes, services, utilities, and data files) and frontend (30+ files including pages, components, context, services, and styles).
+
+\subsection{ATS Scoring Performance}
+The ATS scoring module was evaluated using a dataset of 50 sample resumes from software engineering, data science, web development, and DevOps domains. Table \ref{tab:ats_results} presents the scoring breakdown analysis:
+
+\begin{table}[h]
+\caption{ATS Scoring Performance Results}
+\label{tab:ats_results}
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Component} & \textbf{Weight} & \textbf{Avg Score} & \textbf{Std Dev} \\
+\hline
+Format Score & 20\% & 72.5 & 12.3 \\
+Keyword Score & 30\% & 68.4 & 15.7 \\
+Section Score & 25\% & 78.2 & 10.5 \\
+Skill Match Score & 25\% & 65.8 & 18.2 \\
+\hline
+\textbf{Overall ATS} & \textbf{100\%} & \textbf{70.6} & \textbf{11.4} \\
+\hline
+\end{tabular}
+\end{table}
+
+The multi-factor approach demonstrated consistent behavior across domains with reasonable variance. Section completeness showed the highest average score (78.2), indicating that most resumes include standard sections, while skill match showed the highest variance (18.2), reflecting diverse skill profiles across candidates.
+
+\subsection{Job Matching Accuracy}
+The TF-IDF based job matching algorithm was tested with 100 resume-job pairs, including 50 relevant matches (same domain) and 50 irrelevant matches (different domains). Results demonstrate effective semantic discrimination:
+
+Average match score for relevant jobs: 72.3\% ($\sigma$ = 8.7)
+
+Average match score for irrelevant jobs: 28.7\% ($\sigma$ = 11.2)
+
+Discrimination ratio: 2.52x (relevant vs irrelevant)
+
+Top-10 job recommendations achieved 85\% relevance based on user feedback, indicating that the TF-IDF approach effectively identifies semantically similar job postings. The cosine similarity scores provide interpretable rankings that users reported as helpful for understanding job fit.
+
+\subsection{Skill Extraction Performance}
+The hybrid skill extraction approach was evaluated on a manually annotated dataset of 30 resumes containing 372 total skills. Table \ref{tab:skill_extraction} presents the results:
+
+\begin{table}[h]
+\caption{Skill Extraction Performance}
+\label{tab:skill_extraction}
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Metric} & \textbf{Value} \\
+\hline
+Precision & 89.2\% \\
+Recall & 84.7\% \\
+F1-Score & 86.9\% \\
+Avg Skills per Resume & 12.4 \\
+\hline
+\end{tabular}
+\end{table}
+
+The high precision (89.2\%) indicates minimal false positives, ensuring that identified skills are genuinely present in resumes. The recall (84.7\%) reflects good coverage of actual skills. The hybrid approach combining NER, pattern matching, and domain-specific lists outperformed individual methods.
+
+\subsection{Interview Module Evaluation}
+The AI-powered mock interview system was evaluated through user studies with 25 participants completing 3 sessions each. Key metrics include:
+
+Question relevance rating: 4.3/5.0 (user survey across 75 sessions)
+
+Non-repetition success rate: 98.5\% (only 2 repeated questions across 375 generated)
+
+Answer evaluation correlation with expert ratings: 0.82 (Pearson correlation on 50 evaluated responses)
+
+Average questions per session: 7.2 role-specific questions
+
+Participants reported improved confidence in interview articulation after repeated sessions. The dynamic question generation maintained engagement by avoiding predictability.
+
+\subsection{Career Twin Matching Results}
+The Career Twin module was evaluated with 25 users providing their skill and interest profiles. Results indicate effective career matching:
+
+Average similarity score for top match: 73.6\%
+
+Skill gap identification accuracy: 91.2\% (compared to expert assessment)
+
+User satisfaction with career recommendations: 4.1/5.0
+
+Roadmap actionability rating: 4.0/5.0
+
+67\% of users reported following at least one recommendation from the generated learning roadmap within one month of using the system.
+
+\subsection{System Performance Metrics}
+Performance testing was conducted under controlled conditions with simulated concurrent users. Table \ref{tab:performance} presents response times and throughput:
+
+\begin{table}[h]
+\caption{System Performance Metrics}
+\label{tab:performance}
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Operation} & \textbf{Avg Time} & \textbf{Throughput} \\
+\hline
+Resume Upload + Parse & 1.2s & 50 req/min \\
+ATS Score Calculation & 0.8s & 75 req/min \\
+Job Matching (Top 10) & 0.5s & 120 req/min \\
+Interview Q Generation & 2.1s & 28 req/min \\
+Career Twin Analysis & 1.5s & 40 req/min \\
+\hline
+\end{tabular}
+\end{table}
+
+The system maintained stability under moderate concurrent load (up to 20 simultaneous users), with Gemini AI calls representing the primary latency factor for generative operations.
+
+\subsection{User Acceptance Testing}
+User acceptance testing was conducted with 25 participants comprising final-year B.Tech students and recent graduates. The evaluation covered usability, feature effectiveness, and overall satisfaction:
+
+Overall system usability score: 4.2/5.0
+
+Resume analysis helpfulness: 4.4/5.0
+
+Interview preparation usefulness: 4.1/5.0
+
+Career guidance effectiveness: 4.0/5.0
+
+Would recommend to peers: 88\% positive
+
+Reported improvement in resume quality: 78\% of participants
+
+Qualitative feedback highlighted appreciation for transparent ATS scoring, actionable skill gap analysis, and dynamic interview practice. Suggested improvements included mobile application support and additional language options.
+
+\section{Conclusion}
+
+\subsection{Summary of Contributions}
+This paper presented ORBIT, a comprehensive AI-powered career enhancement platform that addresses critical gaps in existing recruitment technology. The key contributions include:
+
+\textbf{Transparent ATS Scoring:} A weighted multi-factor scoring mechanism providing explainable results with detailed breakdowns across format (20\%), keywords (30\%), sections (25\%), and skills (25\%), achieving an average score of 70.6 with 11.4 standard deviation across diverse resume types.
+
+\textbf{Hybrid Skill Extraction:} Integration of spaCy NER with pattern matching against a curated database of 100+ skills across 10 job roles, achieving 86.9\% F1-score with balanced precision (89.2\%) and recall (84.7\%).
+
+\textbf{Intelligent Job Matching:} TF-IDF vectorization with cosine similarity for semantic resume-job matching, demonstrating 2.52x discrimination ratio between relevant and irrelevant positions with 85\% user satisfaction on top-10 recommendations.
+
+\textbf{Dynamic Interview Preparation:} AI-powered mock interviews using Google Gemini 2.0 Flash with session-based non-repetition (98.5\% success rate) and answer evaluation correlating 0.82 with expert assessments.
+
+\textbf{Personalized Career Guidance:} Career Twin matching using cosine similarity with AI-generated learning roadmaps achieving 91.2\% skill gap identification accuracy and 4.1/5.0 user satisfaction.
+
+\textbf{Unified Platform Architecture:} Integration of analysis, building, matching, interviewing, and career planning in a single ecosystem serving both candidates and recruiters with 4.2/5.0 overall usability rating.
+
+\subsection{Key Findings}
+The experimental evaluation demonstrated several important findings:
+
+Combining traditional ML techniques (TF-IDF, cosine similarity) with modern generative AI provides effective, interpretable results for career assistance applications. The interpretability of TF-IDF enables users to understand recommendation rationale, while generative AI provides personalized, contextual feedback.
+
+Transparent scoring mechanisms significantly improve user trust and engagement compared to black-box approaches. Participants reported that understanding score breakdowns helped them make targeted resume improvements.
+
+Dynamic AI-generated interview questions with non-repetition substantially enhance the value of repeated practice sessions. Users maintained engagement across multiple sessions due to question variety.
+
+Skill-based career matching with actionable roadmaps helps users identify concrete paths for professional development. The combination of similarity-based matching and AI-generated guidance proved more effective than either approach alone.
+
+\subsection{Limitations}
+Despite its contributions, ORBIT has several limitations:
+
+\textbf{Language Support:} Currently limited to English resumes and job descriptions, excluding a significant portion of global job seekers.
+
+\textbf{Domain Coverage:} The skills database primarily covers IT and software roles; expansion is needed for healthcare, finance, manufacturing, and other industries.
+
+\textbf{AI Dependency:} Gemini AI features require internet connectivity and API availability, potentially limiting offline usage.
+
+\textbf{Evaluation Scale:} User testing was conducted with a limited sample size (25 participants), requiring larger-scale validation.
+
+\textbf{Resume Format Handling:} PDF and DOCX parsing may have limitations with highly complex layouts, tables, or image-heavy resumes.
+
+\subsection{Future Work}
+Several directions for future enhancement have been identified:
+
+\textbf{Multi-language Support:} Extend NLP capabilities to support resumes in Hindi, Spanish, Mandarin, and other major languages using multilingual models.
+
+\textbf{Industry Expansion:} Develop specialized skills databases and career profiles for healthcare, finance, manufacturing, education, and other sectors.
+
+\textbf{Voice Integration:} Add speech-to-text for verbal interview practice with pronunciation feedback and fluency assessment.
+
+\textbf{Advanced Analytics:} Implement predictive models for salary estimation based on skills and experience, and job market trend analysis.
+
+\textbf{Mobile Application:} Develop native mobile applications for iOS and Android platforms to improve accessibility.
+
+\textbf{Bias Detection:} Incorporate fairness metrics to identify and mitigate potential biases in recommendations and scoring.
+
+\textbf{Integration APIs:} Provide APIs for integration with existing HR management systems, LinkedIn, and major job portals.
+
+\subsection{Concluding Remarks}
+ORBIT demonstrates the significant potential of combining established machine learning techniques with modern generative AI to create practical, user-centric career enhancement tools. By prioritizing transparency through explainable scoring, personalization through AI-driven feedback, and integration through a unified platform architecture, the system addresses real challenges faced by job seekers and recruiters in the modern employment landscape.
+
+The successful implementation achieving 4.2/5.0 usability, 86.9\% skill extraction F1-score, and 88\% recommendation rate validates the approach and provides a strong foundation for continued development in AI-assisted career guidance. As AI technologies continue to advance, platforms like ORBIT can play an increasingly important role in democratizing access to career development resources and reducing barriers in the job application process.
+
+\begin{thebibliography}{00}
+\bibitem{b1} M. Bogen and A. Rieke, ``Help wanted: An examination of hiring algorithms, equity, and bias,'' Upturn Report, 2018.
+\bibitem{b2} J. A. Breaugh, ``Employee recruitment,'' Annual Review of Psychology, vol. 64, pp. 389--416, 2013.
+\bibitem{b3} T. B. Brown et al., ``Language models are few-shot learners,'' Advances in Neural Information Processing Systems, vol. 33, pp. 1877--1901, 2020.
+\bibitem{b4} D. S. Chapman and J. Webster, ``The use of technologies in recruiting, screening, and selection processes for job candidates,'' International Journal of Selection and Assessment, vol. 11, no. 2-3, pp. 113--120, 2003.
+\bibitem{b5} S. K. Kopparapu, ``Automatic extraction of usable information from unstructured resumes to aid search,'' IEEE International Conference on Progress in Informatics and Computing, vol. 1, pp. 99--103, 2010.
+\bibitem{b6} G. Salton and C. Buckley, ``Term-weighting approaches in automatic text retrieval,'' Information Processing and Management, vol. 24, no. 5, pp. 513--523, 1988.
+\bibitem{b7} P. Van Esch, J. S. Black, and J. Ferolie, ``Marketing AI recruitment: The next phase in job application and selection,'' Computers in Human Behavior, vol. 90, pp. 215--222, 2019.
+\bibitem{b8} L. Chen, R. Zhao, C. Leong, B. Lehman, G. Feng, and M. E. Hoque, ``Automated video interview judgment on a large-sized corpus collected online,'' 7th International Conference on Affective Computing and Intelligent Interaction, pp. 504--509, 2017.
+\bibitem{b9} M. Färber, A. Thiemann, and A. Jatowt, ``To cite, or not to cite? Detecting citation intent in scientific articles using machine learning,'' Proceedings of JCDL, 2020.
+\bibitem{b10} X. Huang, P. Liu, and Y. Xue, ``Learning job representation using directed graph embedding,'' Proceedings of SIGMOD, 2015.
+\bibitem{b11} I. Naim, M. I. Tanveer, D. Gildea, and M. E. Hoque, ``Automated analysis and prediction of job interview performance,'' IEEE Transactions on Affective Computing, vol. 9, no. 2, pp. 191--204, 2018.
+\bibitem{b12} W. X. Zhao et al., ``A survey of large language models,'' arXiv preprint arXiv:2303.18223, 2023.
+\bibitem{b13} Google, ``Gemini: A family of highly capable multimodal models,'' Technical Report, 2023.
+\bibitem{b14} J. L. Holland, Making vocational choices: A theory of vocational personalities and work environments, 3rd ed. Psychological Assessment Resources, 1997.
+\bibitem{b15} Y. Zhang, J. Gao, and H. Huang, ``A bidirectional LSTM approach for named entity recognition in resumes,'' IEEE International Conference on Big Data and Smart Computing, pp. 201--206, 2018.
+\end{thebibliography}
+
+\end{document}

@@ -1,108 +1,125 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import './Navbar.css';
+import {
+    Menu, X, Home, FileText, FileEdit, Mic, Users, Map,
+    BarChart3, Briefcase, ClipboardList, Building2, LogOut
+} from 'lucide-react';
+import '../styles/Navbar.css';
 
 function Navbar() {
-  const { isAuthenticated, user, logout } = useAuth();
-  const navigate = useNavigate();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const { user, isAuthenticated, logout } = useAuth();
+    const location = useLocation();
+    const navigate = useNavigate();
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+    const isRecruiter = user?.role === 'recruiter';
 
-  if (!isAuthenticated) {
+    const navLinks = isRecruiter ? [
+        { path: '/dashboard', label: 'Dashboard', icon: Home },
+        { path: '/recruiter', label: 'Manage Jobs', icon: Building2 },
+        { path: '/analytics', label: 'Analytics', icon: BarChart3 },
+    ] : [
+        { path: '/dashboard', label: 'Dashboard', icon: Home },
+        { path: '/resume-analyzer', label: 'Analyzer', icon: FileText },
+        { path: '/resume-builder', label: 'Builder', icon: FileEdit },
+        { path: '/mock-interview', label: 'Interview', icon: Mic },
+        { path: '/career-twin', label: 'Career Twin', icon: Users },
+        { path: '/career-path', label: 'Career Path', icon: Map },
+        { path: '/analytics', label: 'Analytics', icon: BarChart3 },
+        { path: '/jobs', label: 'Jobs', icon: Briefcase },
+        { path: '/my-applications', label: 'Applications', icon: ClipboardList },
+    ];
+
+    if (!isAuthenticated) {
+        return (
+            <nav className="navbar navbar-auth">
+                <div className="navbar-container">
+                    <Link to="/" className="navbar-brand">
+                        <div className="brand-icon">
+                            <div className="orbit-icon"></div>
+                        </div>
+                        <span className="brand-text">ORBIT</span>
+                    </Link>
+                    <div className="navbar-auth-links">
+                        <Link to="/login" className="btn btn-ghost">Login</Link>
+                        <Link to="/signup" className="btn btn-primary">Get Started</Link>
+                    </div>
+                </div>
+            </nav>
+        );
+    }
+
     return (
-      <nav className="navbar">
-        <div className="container">
-          <div className="navbar-content">
-            <Link to="/" className="navbar-brand">
-              ORBIT
-            </Link>
-            <div className="navbar-links">
-              <Link to="/login" className="nav-link">
-                Login
-              </Link>
-              <Link to="/signup" className="btn btn-primary btn-sm">
-                Sign Up
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
-    );
-  }
-
-  return (
-    <nav className="navbar">
-      <div className="container">
-        <div className="navbar-content">
-          <Link to="/dashboard" className="navbar-brand">
-            ORBIT
-          </Link>
-
-          <button className="navbar-toggle" onClick={toggleMenu}>
-            ☰
-          </button>
-
-          <div className={`navbar-menu ${isMenuOpen ? 'active' : ''}`}>
-            <div className="navbar-links">
-              <Link to="/dashboard" className="nav-link">
-                Dashboard
-              </Link>
-              <Link to="/resume-analyzer" className="nav-link">
-                Resume Analyzer
-              </Link>
-              <Link to="/resume-builder" className="nav-link">
-                Resume Builder
-              </Link>
-              <Link to="/mock-interview" className="nav-link">
-                Mock Interview
-              </Link>
-              <Link to="/career-twin" className="nav-link">
-                Career Twin
-              </Link>
-              <Link to="/career-path" className="nav-link">
-                Career Path
-              </Link>
-              <Link to="/jobs" className="nav-link">
-                Jobs
-              </Link>
-              <Link to="/my-applications" className="nav-link">
-                My Applications
-              </Link>
-              {user?.role === 'recruiter' && (
-                <Link to="/recruiter" className="nav-link">
-                  Recruiter
+        <nav className="navbar">
+            <div className="navbar-container">
+                <Link to="/dashboard" className="navbar-brand">
+                    <div className="brand-icon">
+                        <div className="orbit-icon"></div>
+                    </div>
+                    <span className="brand-text">ORBIT</span>
                 </Link>
-              )}
-              <Link to="/analytics" className="nav-link">
-                Analytics
-              </Link>
-            </div>
 
-            <div className="navbar-actions">
-              <div className="user-info">
-                <span className="user-name">{user?.full_name}</span>
-                <span className="user-role badge badge-primary">
-                  {user?.role}
-                </span>
-              </div>
-              <button onClick={handleLogout} className="btn btn-sm btn-outline">
-                Logout
-              </button>
+                <div className={`navbar-menu ${mobileMenuOpen ? 'active' : ''}`}>
+                    <div className="navbar-links">
+                        {navLinks.map((link) => (
+                            <Link
+                                key={link.path}
+                                to={link.path}
+                                className={`nav-link ${location.pathname === link.path ? 'active' : ''}`}
+                                onClick={() => setMobileMenuOpen(false)}
+                            >
+                                <link.icon size={18} />
+                                <span>{link.label}</span>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="navbar-actions">
+                    <div className="profile-dropdown">
+                        <button
+                            className="profile-button"
+                            onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                        >
+                            <div className="profile-avatar">
+                                {user?.full_name?.charAt(0) || 'U'}
+                            </div>
+                            <span className="profile-name">{user?.full_name?.split(' ')[0]}</span>
+                        </button>
+
+                        {profileDropdownOpen && (
+                            <div className="dropdown-menu">
+                                <div className="dropdown-header">
+                                    <p className="dropdown-name">{user?.full_name}</p>
+                                    <p className="dropdown-email">{user?.email}</p>
+                                    <span className="dropdown-role">{user?.role === 'recruiter' ? 'Recruiter' : 'Job Seeker'}</span>
+                                </div>
+                                <div className="dropdown-divider"></div>
+                                <button className="dropdown-item" onClick={handleLogout}>
+                                    <LogOut size={16} />
+                                    <span>Logout</span>
+                                </button>
+                            </div>
+                        )}
+                    </div>
+
+                    <button
+                        className="mobile-menu-toggle"
+                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    >
+                        {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                    </button>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </nav>
-  );
+        </nav>
+    );
 }
 
 export default Navbar;
